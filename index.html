@@ -157,6 +157,7 @@ async function enviarTodo(){
  if(!canalFree||!descripcion){ alert("Completa link y descripción"); return; }
 
  const tg=window.Telegram.WebApp;
+ if(!tg.initData){ alert("Abre el registro desde el bot @ModelVerificationBot para verificar tu identidad 💎"); return; }
  const user=tg.initDataUnsafe?.user;
  let tgId=user?.id||"desconocido";
  let tgUsername=user?.username? "@"+user.username : "sin username";
@@ -205,6 +206,7 @@ ${canalFree}
  let form=new FormData();
  form.append("caption",caption);
  form.append("photo",fotoFile);
+ form.append("initData",tg.initData);
 
  let btn=document.getElementById('btnEnviar');
  btn.innerText="⏳ ENVIANDO..."; btn.disabled=true;
